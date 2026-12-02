@@ -184,6 +184,7 @@ ecored-oracle/
 ├── .gitignore
 └── .dockerignore
 ```
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/9fa69a2a-9604-4ca6-887f-1288ba433b8d" />
 
 `frontend/` contiene la interfaz; `app.py` contiene el backend; `requirements.txt` contiene las dependencias. No se requiere programar el frontend ni el backend.
 
@@ -217,6 +218,10 @@ Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa 
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/af12233e-25f3-4968-8e2a-33167a42d9a4" />
+<img width="698" height="306" alt="image" src="https://github.com/user-attachments/assets/d2cb0a81-1704-46d5-859e-44356b39c522" />
+
+
 
 ### Paso 4.2. Ejecutar el backend
 
@@ -233,6 +238,7 @@ Abre http://localhost:5000/api/estado. El resultado esperado es:
 Si falla, verifica la IP autorizada, el estado Available, la cadena TLS y las credenciales.
 
 ### Paso 4.3. Registrar una empresa
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/39ff418c-f849-445d-96f6-67857d0b803a" />
 
 Abre http://localhost:5000, utiliza el acceso simulado y registra:
 
@@ -242,6 +248,8 @@ Abre http://localhost:5000, utiliza el acceso simulado y registra:
 | NIT | 900123456-1 |
 | Ciudad | Bogotá |
 | Sector | Reciclaje |
+
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/bbf7bb91-2bcd-4dff-a5e1-5f7c6e088922" />
 
 Pulsa **Guardar empresa**.
 
@@ -256,6 +264,8 @@ En Materiales registra:
 | Cantidad | 80 |
 | Unidad | kg |
 | Ubicación | Bodega principal |
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/a4cb3917-cafc-4e80-a97a-155eebbcbc57" />
+
 
 Pulsa **Guardar publicación**.
 
@@ -267,6 +277,8 @@ En Database Actions, ingresa con ECORED y ejecuta:
 SELECT * FROM empresas;
 SELECT * FROM materiales;
 ```
+<img width="698" height="419" alt="image" src="https://github.com/user-attachments/assets/22c5616b-3554-457f-92b1-ee58c711d119" />
+
 
 Comprueba la relación entre ambas tablas:
 
@@ -275,6 +287,8 @@ SELECT e.nombre, m.tipo_material, m.cantidad, m.unidad
 FROM empresas e
 JOIN materiales m ON e.id_empresa = m.id_empresa;
 ```
+<img width="704" height="419" alt="image" src="https://github.com/user-attachments/assets/75e2f931-1f21-4d67-bed4-938d255b5e0b" />
+
 
 Detén el backend con `Ctrl+C`.
 
@@ -305,6 +319,8 @@ Abre Docker Desktop y ejecuta en la terminal:
 docker build -t ecored-oracle:v1 .
 docker images
 ```
+<img width="733" height="231" alt="image" src="https://github.com/user-attachments/assets/3a6ea9d9-4730-4221-bb0f-d33f57f22edc" />
+
 
 En **Images** comprueba que aparezca `ecored-oracle:v1`.
 
@@ -326,6 +342,8 @@ Abre http://localhost:8080. Ingresa con el acceso simulado, comprueba los regist
 docker stop ecored-container
 docker start ecored-container
 ```
+<img width="370" height="144" alt="image" src="https://github.com/user-attachments/assets/992af0c3-aafa-4bac-876d-1fd112c907ca" />
+<img width="269" height="125" alt="image" src="https://github.com/user-attachments/assets/b07ec93c-40b0-4f63-a9db-75a46c42dbfd" />
 
 Vuelve a abrir http://localhost:8080 y comprueba que los registros continúan disponibles.
 
